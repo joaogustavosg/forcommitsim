@@ -1,37 +1,35 @@
-def particle_pointer(size_modified, size):
-    particle_given = float(input("Selecione a intensidade da sua particula"))
-    if isinstance(size_modified, int):
-        distribute = particle_given / size_modified
-        print(distribute)
+def particle_pointer(space, particle, resistance):
+    pointer = 0
+    distribute = particle
 
-    elif isinstance(size_modified, float):
-        distribute = particle_given / size_modified
-        print(distribute)
+    while pointer < len(space) and distribute > 0:
+        print(f"Posição {pointer}: {distribute}")
 
-    elif isinstance(size_modified, list):
-        pointer = 0
-        while pointer < len(size_modified):
-         distribute = [x / particle_given for x in size_modified]
-         print(distribute)
-         pointer += 1
-         continue
-        
+        distribute = distribute / resistance
+        pointer += 1
 
 
 def space_total():
-    resistence = float(input("Escolha a densidade do espaço"))
-    size = int(input("Escolha o tamanho"))
-    print("Vocẽ quer seu espaço constante ou não")
-    escolha = escolha = input("Escolha: ").lower()
+    resistance = float(input("Escolha a densidade do espaço: "))
+    size = int(input("Escolha o tamanho do espaço: "))
+    particle = float(input("Selecione a intensidade da sua partícula: "))
+
+    escolha = input(
+        "Você quer seu espaço constante ou não? "
+    ).lower()
+
     if escolha == "não":
-        for size_1 in range(size + 1):
-            size = list(range(size_1))
-            size_modified = [x / resistence for x in size]
-            print (f"Seu espaço agora é definido por {size_modified}")
-            particle_pointer(size_modified,size_modified)
+        space = []
+
+        for position in range(1, size + 1):
+            space.append(position / resistance)
+
     else:
-        size_modified = size / resistence
-        print (f"Seu espaço agora é definido por {size_modified}")
-        particle_pointer(size_modified, size_modified)
+        space = [size / resistance] * size
+
+    print(f"\nSeu espaço é definido por: {space}")
+
+    particle_pointer(space, particle, resistance)
+
 
 space_total()
