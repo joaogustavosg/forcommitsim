@@ -34,8 +34,16 @@ def particle_multi(size_new):
     print("Defina uma densidade inicial para cada célula agora")
     density_ife = int(input("Escolha: "))
     # Posso agora definir o novo espaço com a densidade, com um detalhe, para cada indice, ele dobra o modificador
-    size_len_final = [i / density_ife for i in size_len_n]
-    print(size_len_final)
+    index = 1
+    size_len_final = [] # Lista genérica vazia
+    for i in size_len_n:
+        thing = i / density_ife / index
+        index = index + 1
+        size_len_final.append(thing)
+    # Precsio definir agora a particula em cada coisa, e ai a lista final
+    final_distribution = [another_particle / i for i in size_len_final]
+    final_distribution.reverse()
+    print(final_distribution) # Aqui, para cada i em size_len_final, pegamos i e dividimos por another_particle
 def main():
    size()
 
